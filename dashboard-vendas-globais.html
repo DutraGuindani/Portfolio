@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analítico de Vendas Globais - Matheus Dutra</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .project-header {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .project-header h1 {
+            font-size: 3rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link:hover {
+            color: var(--primary-dark);
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+        }
+
+        .project-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .project-section {
+            padding: 60px 0;
+            background: var(--bg-dark);
+        }
+
+        .project-section:nth-child(even) {
+            background: var(--bg-darker);
+        }
+
+        .section-title-project {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title-project::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), transparent);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .problem-box, .solution-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .problem-box:hover, .solution-box:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+
+        .problem-box h3 {
+            color: #ef4444;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .solution-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .problem-box p, .solution-box p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+
+        .tech-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .tech-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .dashboard-image {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        .dashboard-image:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+
+        .dashboard-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .dashboard-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .dashboard-caption {
+            padding: 1.5rem;
+            text-align: center;
+            background: var(--bg-card);
+        }
+
+        .dashboard-caption h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .dashboard-caption p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .disclaimer-box {
+            background: rgba(168, 85, 247, 0.1);
+            border: 2px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .disclaimer-box p {
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .disclaimer-box strong {
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+
+        .description-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Modal para imagens */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+            cursor: pointer;
+        }
+
+        .image-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-modal-content {
+            position: relative;
+            max-width: 95%;
+            max-height: 95vh;
+            animation: slideUp 0.3s;
+            cursor: default;
+        }
+
+        .image-modal-content img {
+            width: 100%;
+            height: auto;
+            max-height: 95vh;
+            border-radius: 8px;
+            box-shadow: var(--glow-primary), var(--shadow-xl);
+            border: 2px solid var(--primary-color);
+        }
+
+        .image-modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-shadow: var(--glow-primary);
+            z-index: 10;
+            background: rgba(10, 10, 15, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary-color);
+        }
+
+        .image-modal-close:hover {
+            transform: rotate(90deg);
+            color: var(--primary-dark);
+            background: rgba(0, 245, 255, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .project-header h1 {
+                font-size: 2rem;
+            }
+
+            .problem-solution {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header do Projeto -->
+    <section class="project-header">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Voltar ao Portfólio
+            </a>
+            <h1>Dashboard Analítico de Vendas Globais</h1>
+            <p>Análise de dados e visualização de vendas com Power BI</p>
+        </div>
+    </section>
+
+    <!-- Descrição do Projeto -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Sobre o Projeto</h2>
+            <div class="disclaimer-box">
+                <p><strong>⚠️ AVISO:</strong> Este projeto utiliza dados fictícios para fins de demonstração e aprendizado.</p>
+            </div>
+            <p class="description-text">
+                O Dashboard Analítico de Vendas Globais é um projeto de Business Intelligence desenvolvido 
+                para demonstrar habilidades em análise de dados e visualização. O dashboard foi criado utilizando 
+                Power BI e apresenta uma análise completa de vendas globais, incluindo métricas por país, categoria 
+                de produtos, período temporal e performance de vendas.
+            </p>
+            <p class="description-text">
+                Este projeto exemplifica como transformar dados brutos em insights acionáveis através de 
+                visualizações interativas e relatórios dinâmicos, permitindo uma análise rápida e eficiente 
+                de informações de vendas.
+            </p>
+        </div>
+    </section>
+
+    <!-- Problema e Solução -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Problema e Solução</h2>
+            <div class="problem-solution">
+                <div class="problem-box">
+                    <h3>❌ Desafios Comuns</h3>
+                    <p>
+                        Empresas frequentemente enfrentam dificuldades para analisar grandes volumes de dados de vendas 
+                        de forma eficiente. Dados dispersos em múltiplas planilhas, falta de visualização clara das 
+                        métricas principais e dificuldade em identificar tendências e padrões são problemas comuns que 
+                        impedem a tomada de decisões estratégicas baseadas em dados.
+                    </p>
+                </div>
+                <div class="solution-box">
+                    <h3>✅ Solução com Dashboard</h3>
+                    <p>
+                        O Dashboard Analítico de Vendas Globais centraliza todas as informações de vendas em uma 
+                        única interface visual e interativa. Através de gráficos, KPIs e filtros dinâmicos, permite 
+                        análise rápida de performance por região, categoria, período e outros critérios. A solução 
+                        facilita a identificação de oportunidades, tendências e áreas que necessitam atenção.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tecnologias Utilizadas -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Tecnologias Utilizadas</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h4>Power BI</h4>
+                    <p>Ferramenta principal para criação de dashboards interativos e visualizações de dados</p>
+                </div>
+                <div class="tech-item">
+                    <h4>SQL</h4>
+                    <p>Consultas e transformações de dados para preparação e análise</p>
+                </div>
+                <div class="tech-item">
+                    <h4>ETL</h4>
+                    <p>Processo de Extração, Transformação e Carga de dados para o modelo de dados</p>
+                </div>
+                <div class="tech-item">
+                    <h4>DAX</h4>
+                    <p>Linguagem de fórmulas para criação de métricas e cálculos personalizados</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Data Modeling</h4>
+                    <p>Estruturação de relacionamentos entre tabelas para análise eficiente</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Visualização do Dashboard</h2>
+            <div class="dashboard-image" onclick="openImageModal('assets/images/DASHBOARD-ANaLITICO-DE-VENDAS-GLOBAIS.png', 'Dashboard Analítico de Vendas Globais')">
+                <img src="assets/images/DASHBOARD-ANaLITICO-DE-VENDAS-GLOBAIS.png" alt="Dashboard Analítico de Vendas Globais">
+                <div class="dashboard-caption">
+                    <h4>Dashboard Completo</h4>
+                    <p>Clique na imagem para visualizar em tamanho maior</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidades -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Funcionalidades do Dashboard</h2>
+            <div class="description-text">
+                <p>
+                    O Dashboard Analítico de Vendas Globais oferece uma visão abrangente das operações de vendas 
+                    através de diversas funcionalidades:
+                </p>
+                <ul style="color: var(--text-secondary); line-height: 2; margin-left: 2rem;">
+                    <li><strong style="color: var(--primary-color);">KPIs Principais:</strong> Métricas-chave como total de vendas, quantidade de pedidos e ticket médio</li>
+                    <li><strong style="color: var(--primary-color);">Análise Geográfica:</strong> Visualização de vendas por país e região com mapas interativos</li>
+                    <li><strong style="color: var(--primary-color);">Análise por Categoria:</strong> Performance de diferentes categorias de produtos</li>
+                    <li><strong style="color: var(--primary-color);">Análise Temporal:</strong> Tendências de vendas ao longo do tempo com gráficos de linha e barras</li>
+                    <li><strong style="color: var(--primary-color);">Filtros Interativos:</strong> Possibilidade de filtrar dados por período, região, categoria e outros critérios</li>
+                    <li><strong style="color: var(--primary-color);">Drill-through:</strong> Navegação detalhada para análises mais profundas dos dados</li>
+                </ul>
+                <p style="margin-top: 2rem;">
+                    O dashboard foi projetado para ser intuitivo e permitir que usuários de diferentes níveis 
+                    técnicos possam extrair insights valiosos dos dados de vendas, facilitando a tomada de 
+                    decisões estratégicas baseadas em evidências.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Imagens -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+        <div class="image-modal-content" onclick="event.stopPropagation()">
+            <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Matheus Dutra. Todos os direitos reservados.</p>
+            <a href="index.html" style="color: var(--primary-color); text-decoration: none; margin-top: 1rem; display: inline-block;">
+                ← Voltar ao Portfólio
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Funções para modal de imagens
+        function openImageModal(imageSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            modalImage.src = imageSrc;
+            modalImage.alt = title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+

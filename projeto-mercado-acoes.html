@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Mercado de Ações - Matheus Dutra</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .project-header {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .project-header h1 {
+            font-size: 3rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link:hover {
+            color: var(--primary-dark);
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+        }
+
+        .project-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .project-section {
+            padding: 60px 0;
+            background: var(--bg-dark);
+        }
+
+        .project-section:nth-child(even) {
+            background: var(--bg-darker);
+        }
+
+        .section-title-project {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title-project::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), transparent);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .problem-box, .solution-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .problem-box:hover, .solution-box:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+
+        .problem-box h3 {
+            color: #ef4444;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .solution-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .problem-box p, .solution-box p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+
+        .tech-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .tech-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+         .gallery-item {
+             background: var(--bg-card);
+             border: 1px solid var(--border-color);
+             border-radius: 12px;
+             overflow: hidden;
+             transition: all 0.3s;
+             cursor: pointer;
+             display: flex;
+             flex-direction: column;
+             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+         }
+
+         .gallery-item:hover {
+             border-color: var(--primary-color);
+             box-shadow: var(--glow-primary);
+             transform: translateY(-5px);
+         }
+
+         .gallery-item img {
+             width: 100%;
+             height: 300px;
+             object-fit: contain;
+             object-position: center;
+             display: block;
+             transition: transform 0.3s;
+             background: var(--bg-darker);
+             padding: 0.5rem;
+         }
+
+         .gallery-item:hover img {
+             transform: scale(1.05);
+         }
+
+         /* Modal para imagens */
+         .image-modal {
+             display: none;
+             position: fixed;
+             z-index: 2000;
+             left: 0;
+             top: 0;
+             width: 100%;
+             height: 100%;
+             background: rgba(0, 0, 0, 0.95);
+             backdrop-filter: blur(5px);
+             animation: fadeIn 0.3s;
+             cursor: pointer;
+         }
+
+         .image-modal.active {
+             display: flex;
+             align-items: center;
+             justify-content: center;
+         }
+
+         .image-modal-content {
+             position: relative;
+             max-width: 95%;
+             max-height: 95vh;
+             animation: slideUp 0.3s;
+             cursor: default;
+         }
+
+         .image-modal-content img {
+             width: 100%;
+             height: auto;
+             max-height: 95vh;
+             border-radius: 8px;
+             box-shadow: var(--glow-primary), var(--shadow-xl);
+             border: 2px solid var(--primary-color);
+         }
+
+         .image-modal-close {
+             position: absolute;
+             top: -40px;
+             right: 0;
+             color: var(--primary-color);
+             font-size: 2.5rem;
+             font-weight: bold;
+             cursor: pointer;
+             transition: all 0.3s;
+             text-shadow: var(--glow-primary);
+             z-index: 10;
+             background: rgba(10, 10, 15, 0.8);
+             width: 40px;
+             height: 40px;
+             border-radius: 50%;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             border: 2px solid var(--primary-color);
+         }
+
+         .image-modal-close:hover {
+             transform: rotate(90deg);
+             color: var(--primary-dark);
+             background: rgba(0, 245, 255, 0.2);
+         }
+
+        .gallery-item-caption {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .gallery-item-caption h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .gallery-item-caption p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .description-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 968px) {
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .project-header h1 {
+                font-size: 2rem;
+            }
+
+            .problem-solution {
+                grid-template-columns: 1fr;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item img {
+                height: 250px;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header do Projeto -->
+    <section class="project-header">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Voltar ao Portfólio
+            </a>
+            <h1>Análise de Mercado de Ações</h1>
+            <p>Projeto de análise e visualização de dados do mercado financeiro</p>
+        </div>
+    </section>
+
+    <!-- Descrição do Projeto -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Sobre o Projeto</h2>
+            <p class="description-text">
+                Este projeto consiste em uma análise completa do mercado de ações, utilizando técnicas de 
+                coleta de dados, processamento e visualização para fornecer insights sobre o comportamento 
+                do mercado financeiro. A solução permite acompanhar tendências, identificar padrões e 
+                apoiar decisões de investimento através de análises baseadas em dados.
+            </p>
+        </div>
+    </section>
+
+    <!-- Problema e Solução -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Problema e Solução</h2>
+            <div class="problem-solution">
+                <div class="problem-box">
+                    <h3>❌ Desafios</h3>
+                    <p>
+                        O mercado de ações gera uma quantidade massiva de dados diariamente, tornando difícil 
+                        acompanhar e analisar todas as informações relevantes manualmente. Investidores e 
+                        analistas enfrentam desafios para identificar tendências, comparar performance de 
+                        ações e tomar decisões informadas baseadas em dados históricos e em tempo real.
+                    </p>
+                </div>
+                <div class="solution-box">
+                    <h3>✅ Solução</h3>
+                    <p>
+                        Desenvolvimento de uma ferramenta de análise que automatiza a coleta de dados do 
+                        mercado de ações, processa as informações e gera visualizações interativas. A solução 
+                        permite análise de tendências, comparação de performance, identificação de padrões e 
+                        geração de relatórios que facilitam a tomada de decisões de investimento.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tecnologias Utilizadas -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Tecnologias Utilizadas</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h4>Python</h4>
+                    <p>Linguagem principal para desenvolvimento da análise e processamento de dados</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Web Scraping</h4>
+                    <p>Coleta automatizada de dados de fontes financeiras e APIs do mercado</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Pandas</h4>
+                    <p>Biblioteca para manipulação e análise de dados estruturados</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Visualização de Dados</h4>
+                    <p>Geração de gráficos e dashboards para análise visual dos dados</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Análise de Dados</h4>
+                    <p>Processamento estatístico e identificação de padrões no mercado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Imagens -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Visualizações e Análises</h2>
+            <p class="description-text" style="margin-bottom: 3rem;">
+                Explore as diferentes visualizações e análises desenvolvidas para o projeto. Clique em qualquer imagem para visualizá-la em tamanho maior.
+            </p>
+             <div class="image-gallery">
+                 <div class="gallery-item" onclick="openImageModal('assets/images/mercado-acoes/Projeto_mercado_de_ações1.png', 'Análise Principal - Dashboard')">
+                     <img src="assets/images/mercado-acoes/Projeto_mercado_de_ações1.png" alt="Análise Principal - Dashboard com principais métricas e indicadores do mercado" loading="lazy">
+                     <div class="gallery-item-caption">
+                         <h4>1. Análise Principal</h4>
+                         <p>Dashboard com principais métricas e indicadores do mercado</p>
+                     </div>
+                 </div>
+                 <div class="gallery-item" onclick="openImageModal('assets/images/mercado-acoes/Projeto_mercado_de_ações2.png', 'Análise de Tendências')">
+                     <img src="assets/images/mercado-acoes/Projeto_mercado_de_ações2.png" alt="Análise de Tendências - Gráficos de evolução temporal e identificação de padrões" loading="lazy">
+                     <div class="gallery-item-caption">
+                         <h4>2. Análise de Tendências</h4>
+                         <p>Gráficos de evolução temporal e identificação de padrões</p>
+                     </div>
+                 </div>
+                 <div class="gallery-item" onclick="openImageModal('assets/images/mercado-acoes/Projeto_mercado_de_ações3.png', 'Comparação de Performance')">
+                     <img src="assets/images/mercado-acoes/Projeto_mercado_de_ações3.png" alt="Comparação de Performance - Análise comparativa entre diferentes ações e índices" loading="lazy">
+                     <div class="gallery-item-caption">
+                         <h4>3. Comparação de Performance</h4>
+                         <p>Análise comparativa entre diferentes ações e índices</p>
+                     </div>
+                 </div>
+                 <div class="gallery-item" onclick="openImageModal('assets/images/mercado-acoes/Projeto_mercado_de_ações4.png', 'Relatórios Detalhados')">
+                     <img src="assets/images/mercado-acoes/Projeto_mercado_de_ações4.png" alt="Relatórios Detalhados - Análises aprofundadas e métricas específicas do mercado" loading="lazy">
+                     <div class="gallery-item-caption">
+                         <h4>4. Relatórios Detalhados</h4>
+                         <p>Análises aprofundadas e métricas específicas do mercado</p>
+                     </div>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Como a Ferramenta Foi Utilizada -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Funcionalidades e Aplicações</h2>
+            <div class="description-text">
+                <p>
+                    O projeto de análise de mercado de ações oferece diversas funcionalidades para análise 
+                    e tomada de decisões:
+                </p>
+                <ul style="color: var(--text-secondary); line-height: 2; margin-left: 2rem;">
+                    <li><strong style="color: var(--primary-color);">Coleta Automatizada:</strong> Extração automática de dados de múltiplas fontes do mercado financeiro</li>
+                    <li><strong style="color: var(--primary-color);">Processamento de Dados:</strong> Limpeza, transformação e organização dos dados coletados</li>
+                    <li><strong style="color: var(--primary-color);">Análise de Tendências:</strong> Identificação de padrões e tendências no comportamento do mercado</li>
+                    <li><strong style="color: var(--primary-color);">Visualizações Interativas:</strong> Gráficos e dashboards para análise visual dos dados</li>
+                    <li><strong style="color: var(--primary-color);">Comparação de Performance:</strong> Análise comparativa entre diferentes ações e índices</li>
+                    <li><strong style="color: var(--primary-color);">Relatórios Detalhados:</strong> Geração de relatórios com métricas e insights relevantes</li>
+                </ul>
+                <p style="margin-top: 2rem;">
+                    Esta ferramenta é útil para investidores, analistas financeiros e qualquer pessoa interessada 
+                    em entender melhor o comportamento do mercado de ações através de análises baseadas em dados.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Imagens -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+        <div class="image-modal-content" onclick="event.stopPropagation()">
+            <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Matheus Dutra. Todos os direitos reservados.</p>
+            <a href="index.html" style="color: var(--primary-color); text-decoration: none; margin-top: 1rem; display: inline-block;">
+                ← Voltar ao Portfólio
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Funções para modal de imagens
+        function openImageModal(imageSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            modalImage.src = imageSrc;
+            modalImage.alt = title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+

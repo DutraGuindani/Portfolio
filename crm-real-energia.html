@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM REAL ENERGIA - Matheus Dutra</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .project-header {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .project-header h1 {
+            font-size: 3rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link:hover {
+            color: var(--primary-dark);
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+        }
+
+        .project-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .project-section {
+            padding: 60px 0;
+            background: var(--bg-dark);
+        }
+
+        .project-section:nth-child(even) {
+            background: var(--bg-darker);
+        }
+
+        .section-title-project {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title-project::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), transparent);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .problem-box, .solution-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .problem-box:hover, .solution-box:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+
+        .problem-box h3 {
+            color: #ef4444;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .solution-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .problem-box p, .solution-box p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+
+        .tech-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .tech-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+         .gallery-item {
+             background: var(--bg-card);
+             border: 1px solid var(--border-color);
+             border-radius: 12px;
+             overflow: hidden;
+             transition: all 0.3s;
+             cursor: pointer;
+         }
+
+         .gallery-item:hover {
+             border-color: var(--primary-color);
+             box-shadow: var(--glow-primary);
+             transform: translateY(-5px);
+         }
+
+         .gallery-item img {
+             width: 100%;
+             height: auto;
+             display: block;
+             transition: transform 0.3s;
+         }
+
+         .gallery-item:hover img {
+             transform: scale(1.05);
+         }
+
+         /* Modal para imagens */
+         .image-modal {
+             display: none;
+             position: fixed;
+             z-index: 2000;
+             left: 0;
+             top: 0;
+             width: 100%;
+             height: 100%;
+             background: rgba(0, 0, 0, 0.95);
+             backdrop-filter: blur(5px);
+             animation: fadeIn 0.3s;
+             cursor: pointer;
+         }
+
+         .image-modal.active {
+             display: flex;
+             align-items: center;
+             justify-content: center;
+         }
+
+         .image-modal-content {
+             position: relative;
+             max-width: 95%;
+             max-height: 95vh;
+             animation: slideUp 0.3s;
+             cursor: default;
+         }
+
+         .image-modal-content img {
+             width: 100%;
+             height: auto;
+             max-height: 95vh;
+             border-radius: 8px;
+             box-shadow: var(--glow-primary), var(--shadow-xl);
+             border: 2px solid var(--primary-color);
+         }
+
+         .image-modal-close {
+             position: absolute;
+             top: -40px;
+             right: 0;
+             color: var(--primary-color);
+             font-size: 2.5rem;
+             font-weight: bold;
+             cursor: pointer;
+             transition: all 0.3s;
+             text-shadow: var(--glow-primary);
+             z-index: 10;
+             background: rgba(10, 10, 15, 0.8);
+             width: 40px;
+             height: 40px;
+             border-radius: 50%;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             border: 2px solid var(--primary-color);
+         }
+
+         .image-modal-close:hover {
+             transform: rotate(90deg);
+             color: var(--primary-dark);
+             background: rgba(0, 245, 255, 0.2);
+         }
+
+        .gallery-item-caption {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .gallery-item-caption h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .gallery-item-caption p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .description-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .project-header h1 {
+                font-size: 2rem;
+            }
+
+            .problem-solution {
+                grid-template-columns: 1fr;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header do Projeto -->
+    <section class="project-header">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Voltar ao Portfólio
+            </a>
+            <h1>CRM REAL ENERGIA</h1>
+            <p>Sistema de Gestão de Clientes desenvolvido para Real Jurídica</p>
+        </div>
+    </section>
+
+    <!-- Descrição do Projeto -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Sobre o Projeto</h2>
+            <p class="description-text">
+                O CRM REAL ENERGIA é um sistema completo de gestão de clientes desenvolvido internamente 
+                para a empresa Real Jurídica. A solução foi criada para centralizar e otimizar o gerenciamento 
+                de informações de clientes, melhorando a eficiência operacional e a qualidade do atendimento.
+            </p>
+        </div>
+    </section>
+
+    <!-- Problema e Solução -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Problema e Solução</h2>
+            <div class="problem-solution">
+                <div class="problem-box">
+                    <h3>❌ Antes do CRM</h3>
+                    <p>
+                        A empresa enfrentava desafios significativos no gerenciamento de informações de clientes. 
+                        Os dados estavam dispersos em planilhas, sistemas desconectados, 
+                        dificultando o acesso rápido a informações importantes. A falta de centralização resultava 
+                        em perda de tempo na busca de dados, inconsistências nas informações e dificuldades no 
+                        acompanhamento do histórico de interações com clientes.
+                    </p>
+                </div>
+                <div class="solution-box">
+                    <h3>✅ Com o CRM</h3>
+                    <p>
+                        O CRM REAL ENERGIA centralizou todas as informações de clientes em uma única plataforma 
+                        acessível e intuitiva. A ferramenta permite cadastro completo de clientes, visualização 
+                        de histórico de interações, gestão de documentos e acompanhamento de processos. 
+                        O resultado foi uma melhoria significativa na produtividade, redução de erros e 
+                        maior satisfação tanto da equipe quanto dos clientes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tecnologias Utilizadas -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Tecnologias Utilizadas</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h4>Python</h4>
+                    <p>Linguagem principal para desenvolvimento do backend e lógica de negócio</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Flask</h4>
+                    <p>Framework web utilizado para criar a API e gerenciar as rotas da aplicação</p>
+                </div>
+                <div class="tech-item">
+                    <h4>SQL</h4>
+                    <p>Banco de dados relacional para armazenamento e consulta de informações</p>
+                </div>
+                <div class="tech-item">
+                    <h4>HTML/CSS</h4>
+                    <p>Estruturação e estilização da interface do usuário</p>
+                </div>
+                <div class="tech-item">
+                    <h4>JavaScript</h4>
+                    <p>Interatividade e funcionalidades dinâmicas no frontend</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Imagens -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Interface do Sistema</h2>
+             <div class="image-gallery">
+                 <div class="gallery-item" onclick="openImageModal('assets/images/crm-real-energia/login_Energia.png', 'Tela de Login')">
+                     <img src="assets/images/crm-real-energia/login_Energia.png" alt="Tela de Login - CRM REAL ENERGIA">
+                     <div class="gallery-item-caption">
+                         <h4>Tela de Login</h4>
+                         <p>Sistema de autenticação seguro para acesso ao CRM</p>
+                     </div>
+                 </div>
+                 <div class="gallery-item" onclick="openImageModal('assets/images/crm-real-energia/tela_inicial.png', 'Dashboard Principal')">
+                     <img src="assets/images/crm-real-energia/tela_inicial.png" alt="Tela Inicial - CRM REAL ENERGIA">
+                     <div class="gallery-item-caption">
+                         <h4>Dashboard Principal</h4>
+                         <p>Visão geral do sistema com acesso rápido às principais funcionalidades</p>
+                     </div>
+                 </div>
+                 <div class="gallery-item" onclick="openImageModal('assets/images/crm-real-energia/tela_de_clientes.png', 'Gestão de Clientes')">
+                     <img src="assets/images/crm-real-energia/tela_de_clientes.png" alt="Tela de Clientes - CRM REAL ENERGIA">
+                     <div class="gallery-item-caption">
+                         <h4>Gestão de Clientes</h4>
+                         <p>Interface para cadastro, consulta e gerenciamento de clientes</p>
+                     </div>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Como a Ferramenta Foi Utilizada -->
+    <section class="project-section">
+        <div class="project-content">
+            <h2 class="section-title-project">Como a Ferramenta Foi Utilizada</h2>
+            <div class="description-text">
+                <p>
+                    O CRM REAL ENERGIA foi implementado como solução central para a gestão de clientes da 
+                    Real Jurídica. A ferramenta foi desenvolvida seguindo as necessidades específicas da empresa, 
+                    permitindo:
+                </p>
+                <ul style="color: var(--text-secondary); line-height: 2; margin-left: 2rem;">
+                    <li><strong style="color: var(--primary-color);">Centralização de Dados:</strong> Todas as informações de clientes em um único local acessível</li>
+                    <li><strong style="color: var(--primary-color);">Automação de Processos:</strong> Redução de tarefas manuais e aumento da eficiência</li>
+                    <li><strong style="color: var(--primary-color);">Rastreabilidade:</strong> Histórico completo de interações e processos por cliente</li>
+                    <li><strong style="color: var(--primary-color);">Segurança:</strong> Sistema de login e controle de acesso para proteger informações sensíveis</li>
+                    <li><strong style="color: var(--primary-color);">Interface Intuitiva:</strong> Design limpo e fácil de usar, reduzindo curva de aprendizado</li>
+                </ul>
+                <p style="margin-top: 2rem;">
+                    A implementação do CRM resultou em uma melhoria significativa nos processos internos para area de vendas, 
+                    com redução de tempo na busca de informações, maior organização dos dados e melhor 
+                    qualidade no atendimento aos clientes.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Imagens -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+        <div class="image-modal-content" onclick="event.stopPropagation()">
+            <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Matheus Dutra. Todos os direitos reservados.</p>
+            <a href="index.html" style="color: var(--primary-color); text-decoration: none; margin-top: 1rem; display: inline-block;">
+                ← Voltar ao Portfólio
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Funções para modal de imagens
+        function openImageModal(imageSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            modalImage.src = imageSrc;
+            modalImage.alt = title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+
